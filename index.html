@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Chicken Coop Monitoring</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Coop navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">SC</div>
+        <div>
+          <h1>Smart Coop</h1>
+          <p>Monitoring System</p>
+        </div>
+      </div>
+      <nav class="coop-list" id="coopList" aria-label="Configured coops"></nav>
+      <button class="add-coop-button" id="addCoopButton" type="button">
+        <span aria-hidden="true">+</span>
+        Add coop
+      </button>
+      <div class="connection-card">
+        <span class="eyebrow">MQTT Topic</span>
+        <strong>sensor/deviceRJ</strong>
+        <span id="mqttHint">Bridge ready</span>
+      </div>
+    </aside>
+
+    <main class="dashboard">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">Coop Name</span>
+          <h2 id="coopName">North Hen House</h2>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <span class="moon-icon" aria-hidden="true"></span>
+          </button>
+          <button class="icon-button" id="simulateButton" type="button" aria-label="Simulate MQTT message" title="Simulate MQTT message">
+            <span class="pulse-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+
+      <section class="status-grid" aria-label="Overview status">
+        <article class="status-panel device-status" id="deviceStatusPanel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Device Status</span>
+              <h3 id="systemStatus">Loading</h3>
+            </div>
+            <span class="status-pill" id="overallStatus">Normal</span>
+          </div>
+          <dl class="status-list">
+            <div><dt>Device ID</dt><dd id="deviceId">noe</dd></div>
+            <div><dt>MQTT</dt><dd id="mqttStatus">Connecting</dd></div>
+            <div><dt>Last Message</dt><dd id="lastMessage">Never</dd></div>
+            <div><dt>Last Update</dt><dd id="lastUpdate">Never</dd></div>
+          </dl>
+        </article>
+
+        <article class="status-panel active-alerts" id="activeAlertPanel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">Active Alerts</span>
+              <h3 id="activeAlertCount">0 Active</h3>
+            </div>
+            <span class="status-dot" id="alertDot" aria-hidden="true"></span>
+          </div>
+          <div id="alertBanner" class="alert-banner hidden" role="status" aria-live="polite"></div>
+          <div class="alert-stack" id="activeAlerts"></div>
+        </article>
+      </section>
+
+      <section class="metrics-grid" id="metricsGrid" aria-label="Sensor metrics"></section>
+
+      <section class="chart-section" aria-label="Historical charts">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Historical Charts</span>
+            <h3>Live Sensor Trends</h3>
+          </div>
+          <div class="range-control" role="tablist" aria-label="Chart time range">
+            <button class="range-button active" type="button" data-range="hour">Last hour</button>
+            <button class="range-button" type="button" data-range="day">Last 24 hours</button>
+            <button class="range-button" type="button" data-range="week">Last 7 days</button>
+          </div>
+        </div>
+        <div class="charts-grid" id="chartsGrid"></div>
+      </section>
+
+      <section class="tables-grid" aria-label="History and logs">
+        <article class="table-panel">
+          <div class="section-head compact">
+            <div>
+              <span class="eyebrow">Alert History</span>
+              <h3>Events</h3>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Severity</th>
+                  <th>Type</th>
+                  <th>Message</th>
+                </tr>
+              </thead>
+              <tbody id="alertHistoryTable"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="table-panel">
+          <div class="section-head compact">
+            <div>
+              <span class="eyebrow">Data Log</span>
+              <h3>Sensor Records</h3>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Temperature</th>
+                  <th>Humidity</th>
+                  <th>Light</th>
+                  <th>Feed</th>
+                  <th>Water</th>
+                  <th>Alert</th>
+                </tr>
+              </thead>
+              <tbody id="dataLogTable"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="coopDialog">
+    <form method="dialog" id="coopForm" class="coop-form">
+      <div class="section-head compact">
+        <div>
+          <span class="eyebrow">Configuration</span>
+          <h3>Add Coop</h3>
+        </div>
+      </div>
+      <label>Coop name <input name="name" required maxlength="40" autocomplete="off"></label>
+      <label>Device ID <input name="deviceId" required maxlength="32" autocomplete="off"></label>
+      <label>MQTT topic <input name="topic" required value="sensor/deviceRJ" autocomplete="off"></label>
+      <div class="form-actions">
+        <button class="ghost-button" value="cancel" type="button" id="cancelCoop">Cancel</button>
+        <button class="primary-button" value="default" type="submit">Save coop</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
